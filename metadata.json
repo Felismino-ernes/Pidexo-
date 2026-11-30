@@ -1,0 +1,6 @@
+{
+  "name": "PIDEXO",
+  "description": "Suas tarefas com PDF, mais simples. Plataforma online para comprimir, juntar, dividir, converter e organizar documentos PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
