@@ -1,6 +1,6 @@
 import React from 'react';
-import { AdSlot } from '../common/AdSlot';
+import { AdsterraBanner } from './AdsterraBanner';
 
 export const AdSlotContent: React.FC<{ className?: string }> = ({ className = '' }) => {
-  return <AdSlot placement="content" className={className} />;
+  return <AdsterraBanner placement="content" className={className} />;
 };

@@ -3,15 +3,13 @@ import type { GlobalAdsConfig } from '../types/ads.types';
 /**
  * Configuração central da monetização Adsterra do PIDEXO.
  *
- * INSTRUÇÕES PARA ATIVAÇÃO FUTURA:
- * 1. Obtenha os blocos oficiais na sua conta Adsterra (ex.: Banner 728x90, 320x50, 300x250 ou Native).
- * 2. Nunca utilize formatos popunder, redirecionamentos automáticos ou blocos que cubram botões.
- * 3. Preencha `provider: 'adsterra'`, `zoneKey`, `scriptSrc` e `enabled: true` no espaço pretendido.
- * 4. Ative `globalEnabled: true` quando estiver pronto para publicar anúncios reais.
+ * Bloco oficial 300x250 ativo nas áreas secundárias (página inicial entre conteúdo e rodapé,
+ * e páginas individuais de ferramentas PDF sem interferir com upload, processamento ou download).
+ * Nunca utilizar formatos popunder, social bar ou redirecionamentos automáticos.
  */
 export const ADS_CONFIG: GlobalAdsConfig = {
-  globalEnabled: false,
-  requireConsent: true,
+  globalEnabled: true,
+  requireConsent: false,
   hideWhenOffline: true,
   slots: {
     header: {
@@ -30,28 +28,28 @@ export const ADS_CONFIG: GlobalAdsConfig = {
     content: {
       id: 'pidexo-ad-content',
       placement: 'content',
-      enabled: false,
-      provider: 'none',
-      zoneKey: '',
-      scriptSrc: '',
-      format: 'responsive',
-      minHeightMobilePx: 100,
-      minHeightDesktopPx: 120,
-      maxWidthPx: 970,
-      suppressWhileProcessing: true,
+      enabled: true,
+      provider: 'adsterra',
+      zoneKey: '63dc4d85f25bda0d950415a2ececa02c',
+      scriptSrc: 'https://bauval.org/22/63dc4d85f25bda0d950415a2ececa02c',
+      format: 'rectangle',
+      minHeightMobilePx: 250,
+      minHeightDesktopPx: 250,
+      maxWidthPx: 300,
+      suppressWhileProcessing: false,
     },
     'tool-page': {
       id: 'pidexo-ad-tool-page',
       placement: 'tool-page',
-      enabled: false,
-      provider: 'none',
-      zoneKey: '',
-      scriptSrc: '',
-      format: 'leaderboard',
-      minHeightMobilePx: 90,
-      minHeightDesktopPx: 100,
-      maxWidthPx: 728,
-      suppressWhileProcessing: true,
+      enabled: true,
+      provider: 'adsterra',
+      zoneKey: '63dc4d85f25bda0d950415a2ececa02c',
+      scriptSrc: 'https://bauval.org/22/63dc4d85f25bda0d950415a2ececa02c',
+      format: 'rectangle',
+      minHeightMobilePx: 250,
+      minHeightDesktopPx: 250,
+      maxWidthPx: 300,
+      suppressWhileProcessing: false,
     },
     footer: {
       id: 'pidexo-ad-footer',

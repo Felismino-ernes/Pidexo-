@@ -8,7 +8,7 @@ import {
   WifiOff,
 } from 'lucide-react';
 import { useParams } from 'react-router-dom';
-import { AdSlotToolPage } from '../components/ads';
+import { AdsterraBanner } from '../components/ads';
 import { Container } from '../components/common/Container';
 import { Breadcrumb } from '../components/navigation/Breadcrumb';
 import { FileDropzone } from '../components/tools/FileDropzone';
@@ -963,7 +963,7 @@ export default function ToolWorkspacePage() {
             </div>
           )}
 
-          <AdSlotToolPage />
+          <AdsterraBanner placement="tool-page" className="my-8" />
 
           {/* 5. Steps, 6. Benefits & Limitations, 7. FAQs, 8. Related Tools, 9. Original Editorial Content */}
           <ToolSeoContent tool={tool} />

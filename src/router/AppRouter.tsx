@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, type ComponentType } from 'react';
 import { Navigate, Route, Routes, useParams } from 'react-router-dom';
 import { PageLoader } from '../components/common/PageLoader';
 import {
@@ -14,17 +14,30 @@ import {
 import { getToolBySlug } from '../config/tools.config';
 import { useLanguage } from '../contexts/LanguageContext';
 import { MainLayout } from '../layouts/MainLayout';
+import HomePage from '../pages/HomePage';
+import NotFoundPage from '../pages/NotFoundPage';
 import { isSupportedLocale } from '../services/i18n/i18n.service';
 
-const HomePage = lazy(() => import('../pages/HomePage'));
-const ToolsCatalogPage = lazy(() => import('../pages/ToolsCatalogPage'));
-const ToolWorkspacePage = lazy(() => import('../pages/ToolWorkspacePage'));
-const GuidesIndexPage = lazy(() => import('../pages/GuidesIndexPage'));
-const GuideArticlePage = lazy(() => import('../pages/GuideArticlePage'));
-const AboutPage = lazy(() => import('../pages/AboutPage'));
-const HelpPage = lazy(() => import('../pages/HelpPage'));
-const LegalPage = lazy(() => import('../pages/LegalPage'));
-const NotFoundPage = lazy(() => import('../pages/NotFoundPage'));
+function lazyWithRetry<T extends ComponentType<any>>(
+  importer: () => Promise<{ default: T }>
+) {
+  return lazy(async () => {
+    try {
+      return await importer();
+    } catch {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      return await importer();
+    }
+  });
+}
+
+const ToolsCatalogPage = lazyWithRetry(() => import('../pages/ToolsCatalogPage'));
+const ToolWorkspacePage = lazyWithRetry(() => import('../pages/ToolWorkspacePage'));
+const GuidesIndexPage = lazyWithRetry(() => import('../pages/GuidesIndexPage'));
+const GuideArticlePage = lazyWithRetry(() => import('../pages/GuideArticlePage'));
+const AboutPage = lazyWithRetry(() => import('../pages/AboutPage'));
+const HelpPage = lazyWithRetry(() => import('../pages/HelpPage'));
+const LegalPage = lazyWithRetry(() => import('../pages/LegalPage'));
 
 const RootLocaleRedirect: React.FC = () => {
   const { locale } = useLanguage();

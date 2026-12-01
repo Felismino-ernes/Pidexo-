@@ -82,6 +82,46 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/sobre</loc>
     <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/sobre" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/about" />
@@ -640,5 +680,285 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/remover-paginas" />
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-comprimir-um-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-comprimir-um-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-compress-a-pdf" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-comprimir-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-compresser-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-comprimir-um-pdf" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-compress-a-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-comprimir-um-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-compress-a-pdf" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-comprimir-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-compresser-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-comprimir-um-pdf" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-comprimir-un-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-comprimir-um-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-compress-a-pdf" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-comprimir-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-compresser-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-comprimir-um-pdf" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-compresser-un-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-comprimir-um-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-compress-a-pdf" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-comprimir-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-compresser-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-comprimir-um-pdf" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-juntar-dois-pdfs</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-juntar-dois-pdfs" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-merge-two-pdfs" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-unir-dos-pdfs" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-fusionner-deux-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-juntar-dois-pdfs" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-merge-two-pdfs</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-juntar-dois-pdfs" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-merge-two-pdfs" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-unir-dos-pdfs" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-fusionner-deux-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-juntar-dois-pdfs" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-unir-dos-pdfs</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-juntar-dois-pdfs" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-merge-two-pdfs" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-unir-dos-pdfs" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-fusionner-deux-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-juntar-dois-pdfs" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-fusionner-deux-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-juntar-dois-pdfs" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-merge-two-pdfs" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-unir-dos-pdfs" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-fusionner-deux-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-juntar-dois-pdfs" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-dividir-um-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-dividir-um-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-split-a-pdf" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-dividir-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-diviser-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-dividir-um-pdf" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-split-a-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-dividir-um-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-split-a-pdf" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-dividir-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-diviser-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-dividir-um-pdf" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-dividir-un-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-dividir-um-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-split-a-pdf" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-dividir-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-diviser-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-dividir-um-pdf" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-diviser-un-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-dividir-um-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-split-a-pdf" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-dividir-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-diviser-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-dividir-um-pdf" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-converter-uma-imagem-em-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-converter-uma-imagem-em-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-convert-an-image-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-convertir-una-imagen-a-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-convertir-une-image-en-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-converter-uma-imagem-em-pdf" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-convert-an-image-to-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-converter-uma-imagem-em-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-convert-an-image-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-convertir-una-imagen-a-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-convertir-une-image-en-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-converter-uma-imagem-em-pdf" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-convertir-una-imagen-a-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-converter-uma-imagem-em-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-convert-an-image-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-convertir-una-imagen-a-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-convertir-une-image-en-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-converter-uma-imagem-em-pdf" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-convertir-une-image-en-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-converter-uma-imagem-em-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-convert-an-image-to-pdf" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-convertir-una-imagen-a-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-convertir-une-image-en-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-converter-uma-imagem-em-pdf" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-organizar-paginas-de-um-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-organizar-paginas-de-um-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-organize-pdf-pages" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-organizar-paginas-de-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-organiser-les-pages-dun-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-organizar-paginas-de-um-pdf" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-organize-pdf-pages</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-organizar-paginas-de-um-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-organize-pdf-pages" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-organizar-paginas-de-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-organiser-les-pages-dun-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-organizar-paginas-de-um-pdf" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-organizar-paginas-de-un-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-organizar-paginas-de-um-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-organize-pdf-pages" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-organizar-paginas-de-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-organiser-les-pages-dun-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-organizar-paginas-de-um-pdf" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-organiser-les-pages-dun-pdf</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-organizar-paginas-de-um-pdf" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-organize-pdf-pages" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-organizar-paginas-de-un-pdf" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-organiser-les-pages-dun-pdf" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-organizar-paginas-de-um-pdf" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-reduzir-tamanho-pdf-sem-perder-qualidade</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-reduzir-tamanho-pdf-sem-perder-qualidade" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/reduce-pdf-size-without-losing-quality" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/reducir-tamano-pdf-sin-perder-calidad" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/reduire-taille-pdf-sans-perdre-qualite" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-reduzir-tamanho-pdf-sem-perder-qualidade" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/reduce-pdf-size-without-losing-quality</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-reduzir-tamanho-pdf-sem-perder-qualidade" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/reduce-pdf-size-without-losing-quality" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/reducir-tamano-pdf-sin-perder-calidad" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/reduire-taille-pdf-sans-perdre-qualite" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-reduzir-tamanho-pdf-sem-perder-qualidade" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/reducir-tamano-pdf-sin-perder-calidad</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-reduzir-tamanho-pdf-sem-perder-qualidade" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/reduce-pdf-size-without-losing-quality" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/reducir-tamano-pdf-sin-perder-calidad" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/reduire-taille-pdf-sans-perdre-qualite" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-reduzir-tamanho-pdf-sem-perder-qualidade" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/reduire-taille-pdf-sans-perdre-qualite</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-reduzir-tamanho-pdf-sem-perder-qualidade" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/reduce-pdf-size-without-losing-quality" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/reducir-tamano-pdf-sin-perder-calidad" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/reduire-taille-pdf-sans-perdre-qualite" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-reduzir-tamanho-pdf-sem-perder-qualidade" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-escolher-formato-certo-documentos</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-escolher-formato-certo-documentos" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-choose-right-document-format" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-elegir-formato-correcto-documentos" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-choisir-le-bon-format-de-document" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-escolher-formato-certo-documentos" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-choose-right-document-format</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-escolher-formato-certo-documentos" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-choose-right-document-format" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-elegir-formato-correcto-documentos" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-choisir-le-bon-format-de-document" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-escolher-formato-certo-documentos" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-elegir-formato-correcto-documentos</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-escolher-formato-certo-documentos" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-choose-right-document-format" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-elegir-formato-correcto-documentos" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-choisir-le-bon-format-de-document" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-escolher-formato-certo-documentos" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-choisir-le-bon-format-de-document</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-escolher-formato-certo-documentos" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/en/guides/how-to-choose-right-document-format" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/es/guias/como-elegir-formato-correcto-documentos" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/fr/guides/comment-choisir-le-bon-format-de-document" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-dev-dehcgndkrtrkbwtatxyzfn-58941350917.europe-west2.run.app/pt/guias/como-escolher-formato-certo-documentos" />
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

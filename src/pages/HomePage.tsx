@@ -10,7 +10,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
-import { AdSlotContent } from '../components/ads';
+import { AdsterraBanner } from '../components/ads';
 import { Container } from '../components/common/Container';
 import { SectionHeader } from '../components/common/SectionHeader';
 import { PWAInstallButton } from '../components/pwa/PWAInstallButton';
@@ -315,8 +315,13 @@ export default function HomePage({ routeLocale }: HomePageProps) {
               ))}
             </div>
           </div>
+        </Container>
+      </section>
 
-          <AdSlotContent />
+      {/* Discrete Advertising Area (between main content and footer) */}
+      <section className="pb-10 pt-2 sm:pb-12">
+        <Container>
+          <AdsterraBanner placement="content" />
         </Container>
       </section>
     </div>

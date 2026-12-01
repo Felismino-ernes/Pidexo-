@@ -72,24 +72,47 @@ assert(
 );
 
 // 3. Validate Adsterra Configuration & Safety Rules
-assert.strictEqual(ADS_CONFIG.globalEnabled, false, 'ADS_CONFIG.globalEnabled must default to false');
+assert.strictEqual(ADS_CONFIG.globalEnabled, true, 'ADS_CONFIG.globalEnabled must be enabled for active banner');
 assert.strictEqual(ADS_CONFIG.hideWhenOffline, true, 'ADS_CONFIG.hideWhenOffline must be true');
 
 const requiredPlacements: AdPlacement[] = ['header', 'content', 'tool-page', 'footer'];
+const OFFICIAL_KEY = '63dc4d85f25bda0d950415a2ececa02c';
+const OFFICIAL_SCRIPT = 'https://bauval.org/22/63dc4d85f25bda0d950415a2ececa02c';
+
 for (const placement of requiredPlacements) {
   const slot = ADS_CONFIG.slots[placement];
   assert(slot, `Ad placement "${placement}" must exist in ADS_CONFIG`);
-  assert.strictEqual(slot.enabled, false, `Slot "${placement}" must default to disabled`);
-  assert.strictEqual(slot.provider, 'none', `Slot "${placement}" must not fabricate a live provider`);
-  assert.strictEqual(slot.zoneKey, '', `Slot "${placement}" must not contain invented zone keys`);
-  assert.strictEqual(slot.scriptSrc, '', `Slot "${placement}" must not contain invented script URLs`);
-  assert.strictEqual(slot.suppressWhileProcessing, true, `Slot "${placement}" must suppress during processing`);
-  assert.strictEqual(
-    isAdSlotReadyToRender(placement, { consented: true, isOnline: true, isProcessing: false }),
-    false,
-    `Slot "${placement}" must not render while disabled`
-  );
+
+  if (placement === 'content' || placement === 'tool-page') {
+    assert.strictEqual(slot.enabled, true, `Slot "${placement}" must be enabled`);
+    assert.strictEqual(slot.provider, 'adsterra', `Slot "${placement}" must use adsterra provider`);
+    assert.strictEqual(slot.zoneKey, OFFICIAL_KEY, `Slot "${placement}" must preserve exact official Adsterra key`);
+    assert.strictEqual(slot.scriptSrc, OFFICIAL_SCRIPT, `Slot "${placement}" must preserve exact official Adsterra script URL`);
+    assert.strictEqual(slot.maxWidthPx, 300, `Slot "${placement}" must preserve 300px width`);
+    assert.strictEqual(slot.minHeightDesktopPx, 250, `Slot "${placement}" must preserve 250px height`);
+    assert.strictEqual(
+      isAdSlotReadyToRender(placement, { consented: true, isOnline: false, isProcessing: false }),
+      false,
+      `Slot "${placement}" must remain hidden while offline`
+    );
+  } else {
+    assert.strictEqual(slot.enabled, false, `Slot "${placement}" must remain disabled`);
+    assert.strictEqual(slot.provider, 'none', `Slot "${placement}" must stay provider none`);
+    assert.strictEqual(slot.zoneKey, '', `Slot "${placement}" must remain empty`);
+    assert.strictEqual(slot.scriptSrc, '', `Slot "${placement}" must remain empty`);
+  }
 }
+
+const bannerSource = fs.readFileSync(
+  path.resolve(process.cwd(), 'src/components/ads/AdsterraBanner.tsx'),
+  'utf-8'
+);
+assert(bannerSource.includes(OFFICIAL_KEY), 'AdsterraBanner must include exact official key');
+assert(bannerSource.includes(OFFICIAL_SCRIPT), 'AdsterraBanner must include exact official script URL');
+assert(bannerSource.includes("format: 'iframe'"), 'AdsterraBanner must preserve iframe format');
+assert(bannerSource.includes('height: 250') && bannerSource.includes('width: 300'), 'AdsterraBanner must preserve 300x250 dimensions');
+assert(bannerSource.includes('data-cfasync'), 'AdsterraBanner must include data-cfasync="false" attribute');
+assert(bannerSource.includes('typeof window'), 'AdsterraBanner must guard against SSR execution');
 
 // 4. Validate 4-language PWA & Advertising Translations
 assert.strictEqual(getTranslations('pt').ads.label, 'Publicidade');
