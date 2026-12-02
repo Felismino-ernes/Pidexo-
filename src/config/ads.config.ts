@@ -65,4 +65,10 @@ export const ADS_CONFIG: GlobalAdsConfig = {
       suppressWhileProcessing: true,
     },
   },
+  socialBar: {
+    enabled: true,
+    provider: 'adsterra',
+    zoneKey: '246e63a81172c018c064ffc8600f525a',
+    scriptSrc: 'https://bauval.org/14/246e63a81172c018c064ffc8600f525a',
+  },
 };

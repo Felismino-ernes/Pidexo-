@@ -114,6 +114,27 @@ assert(bannerSource.includes('height: 250') && bannerSource.includes('width: 300
 assert(bannerSource.includes('data-cfasync'), 'AdsterraBanner must include data-cfasync="false" attribute');
 assert(bannerSource.includes('typeof window'), 'AdsterraBanner must guard against SSR execution');
 
+const OFFICIAL_SOCIALBAR_SCRIPT = 'https://bauval.org/14/246e63a81172c018c064ffc8600f525a';
+assert(ADS_CONFIG.socialBar, 'ADS_CONFIG.socialBar must exist');
+assert.strictEqual(ADS_CONFIG.socialBar.enabled, true, 'ADS_CONFIG.socialBar must be enabled');
+assert.strictEqual(ADS_CONFIG.socialBar.provider, 'adsterra', 'ADS_CONFIG.socialBar must use adsterra provider');
+assert.strictEqual(
+  ADS_CONFIG.socialBar.scriptSrc,
+  OFFICIAL_SOCIALBAR_SCRIPT,
+  'ADS_CONFIG.socialBar must preserve exact official script URL'
+);
+
+const socialBarSource = fs.readFileSync(
+  path.resolve(process.cwd(), 'src/components/ads/AdsterraSocialBar.tsx'),
+  'utf-8'
+);
+assert(socialBarSource.includes(OFFICIAL_SOCIALBAR_SCRIPT), 'AdsterraSocialBar must include exact official URL');
+assert(socialBarSource.includes('data-cfasync'), 'AdsterraSocialBar must include data-cfasync="false"');
+assert(!socialBarSource.includes('document.write'), 'AdsterraSocialBar must not use document.write');
+assert(!socialBarSource.includes('atOptions'), 'AdsterraSocialBar must not touch window.atOptions');
+assert(socialBarSource.includes('typeof window'), 'AdsterraSocialBar must guard against SSR execution');
+assert(socialBarSource.includes('socialBarScriptLoaded'), 'AdsterraSocialBar must enforce single-load guard');
+
 // 4. Validate 4-language PWA & Advertising Translations
 assert.strictEqual(getTranslations('pt').ads.label, 'Publicidade');
 for (const locale of SUPPORTED_LOCALES) {

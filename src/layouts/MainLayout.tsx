@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { AdSlotFooter, AdSlotHeader } from '../components/ads';
+import { AdSlotFooter, AdSlotHeader, AdsterraSocialBar } from '../components/ads';
 import { Footer } from '../components/navigation/Footer';
 import { Navbar } from '../components/navigation/Navbar';
 import { OfflineIndicator } from '../components/pwa/OfflineIndicator';
@@ -28,6 +28,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       <AdSlotFooter />
       <Footer />
       <OfflineIndicator />
+      <AdsterraSocialBar />
     </div>
   );
 };

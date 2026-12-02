@@ -27,6 +27,17 @@ export interface AdSlotConfig {
   suppressWhileProcessing: boolean;
 }
 
+export interface AdsterraSocialBarConfig {
+  /** Ativa ou desativa o SocialBar globalmente */
+  enabled: boolean;
+  /** Fornecedor configurado */
+  provider: 'none' | 'adsterra';
+  /** Chave da unidade SocialBar */
+  zoneKey: string;
+  /** URL HTTPS oficial do script SocialBar */
+  scriptSrc: string;
+}
+
 export interface GlobalAdsConfig {
   /** Interruptor geral para desativar toda a publicidade com uma única alteração */
   globalEnabled: boolean;
@@ -36,4 +47,6 @@ export interface GlobalAdsConfig {
   hideWhenOffline: boolean;
   /** Configuração individual de cada espaço publicitário */
   slots: Record<AdPlacement, AdSlotConfig>;
+  /** Configuração opcional da unidade SocialBar */
+  socialBar?: AdsterraSocialBarConfig;
 }
