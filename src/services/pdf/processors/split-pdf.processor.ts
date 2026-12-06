@@ -1,10 +1,14 @@
-import { sanitizeDownloadBaseName } from '../../document/document.service';
+import {
+  isStrictPdfHeaderAndFooter,
+  sanitizeDownloadBaseName,
+} from '../../document/document.service';
 import type {
   PdfOutputFile,
   PdfProcessingResult,
   PdfProgressCallback,
 } from '../pdf-engine.interface';
 import { classifyPdfError, PdfProcessingError } from '../pdf-errors';
+import { sanitizePdfDocument } from '../pdf-security.service';
 
 export type SplitMode = 'ranges' | 'individual';
 
@@ -72,6 +76,16 @@ export async function splitPdfBuffer(
   },
   onProgress?: PdfProgressCallback
 ): Promise<PdfProcessingResult> {
+  const head = bytes.subarray(0, Math.min(512, bytes.length));
+  const tail = bytes.subarray(Math.max(0, bytes.length - 4096));
+  if (!isStrictPdfHeaderAndFooter(head, tail)) {
+    throw new PdfProcessingError(
+      'CORRUPTED_PDF',
+      'The PDF file appears to be corrupted or invalid.',
+      fileName
+    );
+  }
+
   const { PDFDocument } = await import('pdf-lib');
 
   let sourcePdf: Awaited<ReturnType<typeof PDFDocument.load>>;
@@ -99,6 +113,7 @@ export async function splitPdfBuffer(
       partPdf.addPage(page);
     }
 
+    await sanitizePdfDocument(partPdf);
     const partBytes = await partPdf.save({ useObjectStreams: true });
     const blob = new Blob([new Uint8Array(partBytes)], { type: 'application/pdf' });
 

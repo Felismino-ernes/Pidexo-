@@ -1,7 +1,11 @@
-import { sanitizeDownloadBaseName } from '../../document/document.service';
+import {
+  isStrictPdfHeaderAndFooter,
+  sanitizeDownloadBaseName,
+} from '../../document/document.service';
 import type { PdfProcessingResult, PdfProgressCallback } from '../pdf-engine.interface';
-import { classifyPdfError } from '../pdf-errors';
+import { classifyPdfError, PdfProcessingError } from '../pdf-errors';
 import { renderPdfPagesToJpegBlobs } from '../pdf-renderer.service';
+import { sanitizePdfDocument } from '../pdf-security.service';
 
 export type CompressionMode = 'structural' | 'balanced-raster' | 'compact-raster';
 
@@ -13,6 +17,16 @@ export async function compressPdfBuffer(
   },
   onProgress?: PdfProgressCallback
 ): Promise<PdfProcessingResult> {
+  const head = bytes.subarray(0, Math.min(512, bytes.length));
+  const tail = bytes.subarray(Math.max(0, bytes.length - 4096));
+  if (!isStrictPdfHeaderAndFooter(head, tail)) {
+    throw new PdfProcessingError(
+      'CORRUPTED_PDF',
+      'The PDF file appears to be corrupted or invalid.',
+      fileName
+    );
+  }
+
   const { PDFDocument } = await import('pdf-lib');
   const baseName = sanitizeDownloadBaseName(fileName, 'documento');
   const originalBytes = bytes.byteLength;
@@ -35,6 +49,7 @@ export async function compressPdfBuffer(
 
     if (onProgress) onProgress(70);
 
+    await sanitizePdfDocument(optimizedPdf);
     const outputBytesArray = await optimizedPdf.save({
       useObjectStreams: true,
       objectsPerTick: 50,
@@ -110,6 +125,7 @@ export async function compressPdfBuffer(
 
   if (onProgress) onProgress(90);
 
+  await sanitizePdfDocument(rebuiltPdf);
   const outputBytesArray = await rebuiltPdf.save({ useObjectStreams: true });
   if (onProgress) onProgress(100);
 

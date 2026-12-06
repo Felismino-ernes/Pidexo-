@@ -1,5 +1,7 @@
+import { isStrictPdfHeaderAndFooter } from '../../document/document.service';
 import type { PdfProcessingResult, PdfProgressCallback } from '../pdf-engine.interface';
 import { classifyPdfError, PdfProcessingError } from '../pdf-errors';
+import { sanitizePdfDocument } from '../pdf-security.service';
 
 export interface MergePdfInputFile {
   name: string;
@@ -25,6 +27,16 @@ export async function mergePdfBuffers(
     const file = files[i];
     originalBytes += file.bytes.byteLength;
 
+    const head = file.bytes.subarray(0, Math.min(512, file.bytes.length));
+    const tail = file.bytes.subarray(Math.max(0, file.bytes.length - 4096));
+    if (!isStrictPdfHeaderAndFooter(head, tail)) {
+      throw new PdfProcessingError(
+        'CORRUPTED_PDF',
+        'The PDF file appears to be corrupted or invalid.',
+        file.name
+      );
+    }
+
     try {
       const sourcePdf = await PDFDocument.load(file.bytes, { ignoreEncryption: false });
       const copiedPages = await mergedPdf.copyPages(sourcePdf, sourcePdf.getPageIndices());
@@ -40,6 +52,7 @@ export async function mergePdfBuffers(
     }
   }
 
+  await sanitizePdfDocument(mergedPdf);
   const outputBytesArray = await mergedPdf.save({ useObjectStreams: true });
   if (onProgress) onProgress(100);
 

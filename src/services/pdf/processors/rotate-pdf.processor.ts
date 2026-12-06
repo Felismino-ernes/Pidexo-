@@ -1,6 +1,10 @@
-import { sanitizeDownloadBaseName } from '../../document/document.service';
+import {
+  isStrictPdfHeaderAndFooter,
+  sanitizeDownloadBaseName,
+} from '../../document/document.service';
 import type { PdfProcessingResult, PdfProgressCallback } from '../pdf-engine.interface';
 import { classifyPdfError, PdfProcessingError } from '../pdf-errors';
+import { sanitizePdfDocument } from '../pdf-security.service';
 
 export type RotationAngle = 90 | 180 | 270;
 
@@ -13,6 +17,16 @@ export async function rotatePdfBuffer(
   },
   onProgress?: PdfProgressCallback
 ): Promise<PdfProcessingResult> {
+  const head = bytes.subarray(0, Math.min(512, bytes.length));
+  const tail = bytes.subarray(Math.max(0, bytes.length - 4096));
+  if (!isStrictPdfHeaderAndFooter(head, tail)) {
+    throw new PdfProcessingError(
+      'CORRUPTED_PDF',
+      'The PDF file appears to be corrupted or invalid.',
+      fileName
+    );
+  }
+
   const { PDFDocument, degrees } = await import('pdf-lib');
 
   let pdfDoc: Awaited<ReturnType<typeof PDFDocument.load>>;
@@ -45,6 +59,7 @@ export async function rotatePdfBuffer(
     }
   }
 
+  await sanitizePdfDocument(pdfDoc);
   const outputBytes = await pdfDoc.save({ useObjectStreams: true });
   if (onProgress) onProgress(100);
 

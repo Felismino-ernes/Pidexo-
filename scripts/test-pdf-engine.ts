@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import JSZip from 'jszip';
 import {
+  sanitizeDisplayFileName,
   sanitizeDownloadBaseName,
   validateFileSignature,
   validateIncomingFiles,
@@ -13,6 +14,10 @@ import { rotatePdfBuffer } from '../src/services/pdf/processors/rotate-pdf.proce
 import { organizePdfBuffer } from '../src/services/pdf/processors/organize-pdf.processor';
 import { compressPdfBuffer } from '../src/services/pdf/processors/compress-pdf.processor';
 import { PdfProcessingError } from '../src/services/pdf/pdf-errors';
+import {
+  extractSanitizedPdfMetadata,
+  sanitizeUntrustedText,
+} from '../src/services/pdf/pdf-security.service';
 
 async function createSamplePdf(pageCount: number, withText = true): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
@@ -124,28 +129,77 @@ async function runTests() {
     (err: unknown) => err instanceof PdfProcessingError && err.code === 'INVALID_RANGE'
   );
 
-  console.log('8. Testing File Validation (invalid file type & empty file)...');
+  console.log('8. Testing File Validation (invalid file type, MIME mismatch & empty file)...');
   const mergeTool = getToolById('merge-pdf')!;
   const fakeExe = new File(['abc'], 'malware.exe', { type: 'application/x-msdownload' });
   const emptyPdf = new File([], 'empty.pdf', { type: 'application/pdf' });
-  const validation = validateIncomingFiles([fakeExe, emptyPdf], mergeTool, 0);
+  const htmlSpoofMime = new File(['%PDF-1.4\n%%EOF'], 'payload.html', { type: 'application/pdf' });
+  const pdfBadMime = new File([new Uint8Array(onePageBytes)], 'doc.pdf', { type: 'text/html' });
+  const validation = validateIncomingFiles(
+    [fakeExe, emptyPdf, htmlSpoofMime, pdfBadMime],
+    mergeTool,
+    0
+  );
   assert.equal(validation.validFiles.length, 0);
   assert.equal(validation.errors[0].reason, 'invalid-type');
   assert.equal(validation.errors[1].reason, 'empty-file');
+  assert.equal(validation.errors[2].reason, 'invalid-type');
+  assert.equal(validation.errors[3].reason, 'invalid-type');
 
-  console.log('9. Testing Filename Sanitization & Magic-Byte Signature Checks...');
+  console.log('9. Testing Filename Sanitization, Polyglot Blocking & Metadata Sanitization...');
   assert.equal(sanitizeDownloadBaseName('../../secret/report<1>.pdf'), 'report_1_');
   assert.equal(sanitizeDownloadBaseName('..\\..\\evil.pdf'), 'evil');
+  assert.equal(sanitizeDisplayFileName('doc\u202Efdp.exe'), 'docfdp.exe');
+  assert.equal(sanitizeUntrustedText('Title\x00\u202E<script>'), 'Title <script>');
+
   const validPdfFile = new File([new Uint8Array(onePageBytes)], 'valid.pdf', {
     type: 'application/pdf',
   });
   const spoofedPdfFile = new File(['<html><script>alert(1)</script></html>'], 'spoof.pdf', {
     type: 'application/pdf',
   });
+  const gifPolyglotPdf = new File(['GIF89a/*%PDF-1.4*/\n%%EOF'], 'polyglot.pdf', {
+    type: 'application/pdf',
+  });
+  const htmlPolyglotPdf = new File(['<html><!--%PDF-1.4-->\n%%EOF'], 'polyhtml.pdf', {
+    type: 'application/pdf',
+  });
+  const truncatedPdf = new File(['%PDF-1.4\n1 0 obj\n<<>>\nendobj'], 'truncated.pdf', {
+    type: 'application/pdf',
+  });
+
   assert.equal(await validateFileSignature(validPdfFile), true);
   assert.equal(await validateFileSignature(spoofedPdfFile), false);
+  assert.equal(await validateFileSignature(gifPolyglotPdf), false);
+  assert.equal(await validateFileSignature(htmlPolyglotPdf), false);
+  assert.equal(await validateFileSignature(truncatedPdf), false);
 
-  console.log('All PIDEXO PDF engine tests passed!');
+  await assert.rejects(
+    () =>
+      rotatePdfBuffer(new TextEncoder().encode('GIF89a%PDF-1.4\n%%EOF'), 'poly.pdf', {
+        angle: 90,
+      }),
+    (err: unknown) => err instanceof PdfProcessingError && err.code === 'CORRUPTED_PDF'
+  );
+
+  // Verify OpenAction & crafted metadata stripping in rotatePdfBuffer
+  const { PDFName } = await import('pdf-lib');
+  const craftedDoc = await PDFDocument.load(onePageBytes);
+  craftedDoc.setTitle('Report\x00\u202E<img src=x>');
+  craftedDoc.catalog.set(PDFName.of('OpenAction'), craftedDoc.context.obj({ S: 'JavaScript' }));
+  const craftedBytes = new Uint8Array(await craftedDoc.save());
+
+  const sanitizedRotate = await rotatePdfBuffer(craftedBytes, 'crafted.pdf', { angle: 90 });
+  const sanitizedOutDoc = await PDFDocument.load(
+    await sanitizedRotate.primaryFile.blob.arrayBuffer()
+  );
+  assert.equal(sanitizedOutDoc.catalog.has(PDFName.of('OpenAction')), false);
+  const safeMeta = extractSanitizedPdfMetadata(sanitizedOutDoc);
+  assert.equal(safeMeta.title, 'Report <img src=x>');
+  assert.equal(safeMeta.creator, 'PIDEXO');
+  assert.ok(!safeMeta.producer.includes('\x00') && !safeMeta.producer.includes('\u202E'));
+
+  console.log('All PIDEXO PDF engine & security tests passed!');
 }
 
 runTests().catch((err) => {

@@ -1,3 +1,4 @@
+import { isStrictPdfHeaderAndFooter } from '../document/document.service';
 import type {
   PageThumbnail,
   PdfInspectionInfo,
@@ -7,6 +8,36 @@ import type {
 import { classifyPdfError, PdfProcessingError } from './pdf-errors';
 
 let workerConfigured = false;
+const MAX_PDF_IMAGE_PIXELS = 64 * 1024 * 1024;
+const MAX_CANVAS_SIDE_PX = 8192;
+
+function assertValidPdfBytes(bytes: Uint8Array, fileName?: string): void {
+  const head = bytes.subarray(0, Math.min(512, bytes.length));
+  const tail = bytes.subarray(Math.max(0, bytes.length - 4096));
+  if (!isStrictPdfHeaderAndFooter(head, tail)) {
+    throw new PdfProcessingError(
+      'CORRUPTED_PDF',
+      'The PDF file failed header or trailer verification.',
+      fileName
+    );
+  }
+}
+
+function clampCanvasViewportDimensions(
+  width: number,
+  height: number
+): { width: number; height: number } {
+  const safeW = Math.max(1, Math.floor(width));
+  const safeH = Math.max(1, Math.floor(height));
+  if (safeW <= MAX_CANVAS_SIDE_PX && safeH <= MAX_CANVAS_SIDE_PX) {
+    return { width: safeW, height: safeH };
+  }
+  const ratio = Math.min(MAX_CANVAS_SIDE_PX / safeW, MAX_CANVAS_SIDE_PX / safeH);
+  return {
+    width: Math.max(1, Math.floor(safeW * ratio)),
+    height: Math.max(1, Math.floor(safeH * ratio)),
+  };
+}
 
 async function getPdfJs() {
   const pdfjsLib = await import('pdfjs-dist');
@@ -24,15 +55,25 @@ export async function inspectPdfDocument(
   bytes: Uint8Array,
   fileName?: string
 ): Promise<PdfInspectionInfo> {
+  assertValidPdfBytes(bytes, fileName);
   const pdfjsLib = await getPdfJs();
   let loadingTask: ReturnType<typeof pdfjsLib.getDocument> | null = null;
 
   try {
     // Pass a cloned buffer because pdf.js transfers buffers to its worker
-    loadingTask = pdfjsLib.getDocument({ data: bytes.slice() });
+    loadingTask = pdfjsLib.getDocument({
+      data: bytes.slice(),
+      enableXfa: false,
+      maxImageSize: MAX_PDF_IMAGE_PIXELS,
+      disableAutoFetch: true,
+      disableStream: true,
+    });
     const pdfDoc = await loadingTask.promise;
     const pageCount = pdfDoc.numPages;
     await pdfDoc.cleanup();
+    if (!Number.isInteger(pageCount) || pageCount <= 0) {
+      throw new PdfProcessingError('CORRUPTED_PDF', 'PDF contains no readable pages.', fileName);
+    }
     return { pageCount, isEncrypted: false };
   } catch (error) {
     if (
@@ -69,8 +110,15 @@ export async function renderPdfThumbnails(
   } = {}
 ): Promise<{ thumbnails: PageThumbnail[]; totalPages: number }> {
   const { scale = 0.35, maxPages, fileName, onProgress } = options;
+  assertValidPdfBytes(bytes, fileName);
   const pdfjsLib = await getPdfJs();
-  const loadingTask = pdfjsLib.getDocument({ data: bytes.slice() });
+  const loadingTask = pdfjsLib.getDocument({
+    data: bytes.slice(),
+    enableXfa: false,
+    maxImageSize: MAX_PDF_IMAGE_PIXELS,
+    disableAutoFetch: true,
+    disableStream: true,
+  });
 
   let pdfDoc: Awaited<typeof loadingTask.promise> | null = null;
 
@@ -83,10 +131,11 @@ export async function renderPdfThumbnails(
     for (let pageNum = 1; pageNum <= limit; pageNum++) {
       const page = await pdfDoc.getPage(pageNum);
       const viewport = page.getViewport({ scale });
+      const dims = clampCanvasViewportDimensions(viewport.width, viewport.height);
 
       const canvas = document.createElement('canvas');
-      canvas.width = Math.max(1, Math.floor(viewport.width));
-      canvas.height = Math.max(1, Math.floor(viewport.height));
+      canvas.width = dims.width;
+      canvas.height = dims.height;
 
       const context = canvas.getContext('2d');
       if (!context) {
@@ -153,8 +202,15 @@ export async function renderPdfPagesToJpegBlobs(
   }
 ): Promise<PdfOutputFile[]> {
   const { baseName, scale, quality, fileName, onProgress } = options;
+  assertValidPdfBytes(bytes, fileName);
   const pdfjsLib = await getPdfJs();
-  const loadingTask = pdfjsLib.getDocument({ data: bytes.slice() });
+  const loadingTask = pdfjsLib.getDocument({
+    data: bytes.slice(),
+    enableXfa: false,
+    maxImageSize: MAX_PDF_IMAGE_PIXELS,
+    disableAutoFetch: true,
+    disableStream: true,
+  });
   let pdfDoc: Awaited<typeof loadingTask.promise> | null = null;
 
   try {
@@ -169,10 +225,11 @@ export async function renderPdfPagesToJpegBlobs(
 
       const page = await pdfDoc.getPage(pageNum);
       const viewport = page.getViewport({ scale });
+      const dims = clampCanvasViewportDimensions(viewport.width, viewport.height);
 
       const canvas = document.createElement('canvas');
-      canvas.width = Math.max(1, Math.floor(viewport.width));
-      canvas.height = Math.max(1, Math.floor(viewport.height));
+      canvas.width = dims.width;
+      canvas.height = dims.height;
 
       const context = canvas.getContext('2d');
       if (!context) {

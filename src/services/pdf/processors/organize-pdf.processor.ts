@@ -1,6 +1,10 @@
-import { sanitizeDownloadBaseName } from '../../document/document.service';
+import {
+  isStrictPdfHeaderAndFooter,
+  sanitizeDownloadBaseName,
+} from '../../document/document.service';
 import type { PdfProcessingResult, PdfProgressCallback } from '../pdf-engine.interface';
 import { classifyPdfError, PdfProcessingError } from '../pdf-errors';
+import { sanitizePdfDocument } from '../pdf-security.service';
 
 export interface OrganizedPageInstruction {
   pageNumber: number; // 1-based original page number
@@ -18,6 +22,16 @@ export async function organizePdfBuffer(
     throw new PdfProcessingError(
       'ALL_PAGES_REMOVED',
       'A PDF document must retain at least one page.'
+    );
+  }
+
+  const head = bytes.subarray(0, Math.min(512, bytes.length));
+  const tail = bytes.subarray(Math.max(0, bytes.length - 4096));
+  if (!isStrictPdfHeaderAndFooter(head, tail)) {
+    throw new PdfProcessingError(
+      'CORRUPTED_PDF',
+      'The PDF file appears to be corrupted or invalid.',
+      fileName
     );
   }
 
@@ -59,6 +73,7 @@ export async function organizePdfBuffer(
     }
   }
 
+  await sanitizePdfDocument(outputPdf);
   const outputBytes = await outputPdf.save({ useObjectStreams: true });
   if (onProgress) onProgress(100);
 

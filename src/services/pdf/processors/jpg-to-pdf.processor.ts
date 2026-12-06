@@ -1,5 +1,6 @@
 import type { PdfProcessingResult, PdfProgressCallback } from '../pdf-engine.interface';
 import { PdfProcessingError } from '../pdf-errors';
+import { sanitizePdfDocument } from '../pdf-security.service';
 
 export type ImagePageLayout = 'auto' | 'a4-portrait' | 'a4-landscape';
 
@@ -132,6 +133,7 @@ export async function imagesToPdf(
     }
   }
 
+  await sanitizePdfDocument(pdfDoc);
   const outputBytes = await pdfDoc.save({ useObjectStreams: true });
   if (onProgress) onProgress(100);
 
